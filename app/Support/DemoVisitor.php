@@ -5,10 +5,11 @@ namespace App\Support;
 use Illuminate\Http\Request;
 
 /**
- * Who is looking at a venue's demo: the prospect, or noise that must not
- * count as an open (spec 2026-12-01-demo-opens). Noise is the team itself
- * and anything that is not a person's browser: link scanners in mail
- * gateways, bots, headless browsers and HTTP libraries.
+ * Who is looking at a venue's demo or a link from a pitch mail: the
+ * prospect, or noise that must not count as an open (spec
+ * 2026-12-01-demo-opens). Noise is the team itself and anything that is not
+ * a person's browser: link scanners in mail gateways, bots, headless
+ * browsers and HTTP libraries.
  */
 class DemoVisitor
 {

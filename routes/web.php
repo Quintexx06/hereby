@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\WelcomeLinkController;
 use App\Http\Controllers\Billing\StripeWebhookController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LinkVisitController;
 use App\Http\Controllers\Marketing\SitemapController;
 use App\Http\Controllers\Marketing\TopicPageController;
 use App\Http\Controllers\SampleSiteController;
@@ -22,6 +23,8 @@ Route::post('stripe/webhook', StripeWebhookController::class)
     ->withoutMiddleware(PreventRequestForgery::class)
     ->name('stripe.webhook');
 Route::post('fragen', StoreInquiryController::class)->middleware('throttle:inquiries')->name('inquiries.store');
+// A pitch mail's plain link, «?von=<ref>», shown in a browser (spec 2026-12-01-demo-opens).
+Route::post('besuch', LinkVisitController::class)->middleware('throttle:invitations')->name('visits.store');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');
 

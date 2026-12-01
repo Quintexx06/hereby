@@ -167,6 +167,12 @@ export const adminPartners = {
         `${opened} von ${venues} Demos geöffnet`,
     demoOpenedFirst: 'Geöffnete zuerst',
     demoByName: 'Nach Name',
+    clicksTitle: 'Klicks aus Mails',
+    clicksSummary: (opened: number, links: number) =>
+        `${opened} von ${links} Links geöffnet`,
+    clicksRow: (opens: number, last: string) =>
+        `${opens}× geöffnet · zuletzt ${last}`,
+    clicksUnopened: 'Noch nicht geöffnet:',
     pitchNote: 'Persönlicher Satz für die Mail',
     pitchNoteHint:
         'Nur für euch. Steht in «Mail entwerfen» als Satz, warum Hereby zu diesem Haus passt, z. B. «Da Sie im Landgasthof Hasenstrick regelmässig Hochzeiten ausrichten, könnte das eine interessante Ergänzung für Ihre Angebote sein.»',

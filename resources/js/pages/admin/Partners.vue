@@ -2,19 +2,23 @@
 import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import PageMasthead from '@/components/PageMasthead.vue';
+import MailClicks from '@/components/admin/MailClicks.vue';
 import PartnerCreateForm from '@/components/admin/PartnerCreateForm.vue';
 import PartnerImportForm from '@/components/admin/PartnerImportForm.vue';
 import PartnerEditDialog from '@/components/admin/PartnerEditDialog.vue';
 import PartnerRow from '@/components/admin/PartnerRow.vue';
 import { adminPartners as copy } from '@/content/partners';
 import { index } from '@/routes/admin/partners';
-import type { AdminPartner, PartnerType } from '@/types';
+import type { AdminPartner, LinkVisitRow, PartnerType } from '@/types';
 
 defineOptions({
     layout: { breadcrumbs: [{ title: 'Partner', href: index() }] },
 });
 
-const props = defineProps<{ partners: AdminPartner[] }>();
+const props = defineProps<{
+    partners: AdminPartner[];
+    link_visits: LinkVisitRow[];
+}>();
 
 const types: Record<PartnerType, string> = {
     venue: 'Location',
@@ -48,6 +52,8 @@ const listed = computed(() =>
 
         <PartnerCreateForm :types="types" />
         <PartnerImportForm />
+
+        <MailClicks v-if="link_visits.length" :visits="link_visits" />
 
         <div v-if="venues.length" class="partner-demo-summary">
             <p class="caption">

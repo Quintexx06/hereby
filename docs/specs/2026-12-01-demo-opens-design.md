@@ -52,6 +52,18 @@ moment the mail arrives. Counting on the server would count those. So:
 No server-view fallback for now: if the beacon turns out unreliable we add it
 later.
 
+## Plain links from pitch mails («?von=»)
+
+Added the same evening: the December batch links to `hereby.ch/?von=<ref>`
+(one ref per venue) instead of a demo. Any page that opens with a `von`
+matching `[a-z0-9-]{2,60}` waits for the same two visible seconds, POSTs to
+`/besuch?von=<ref>` (`visits.store`, CSRF, throttled) and then drops `von`
+from the address bar (`history.replaceState`) so it doesn't travel on when
+shared. Same noise rules, one browser session per ref. Table `link_visits`
+(`ref` unique, `opens`, `first_opened_at`, `last_opened_at`), seeded with
+the 30 refs of 2026-12-01 so the team sees «X von 30 Links geöffnet» and
+which are still unopened; a ref we didn't expect is still noted.
+
 ## Data model
 
 `partners`: `demo_opens` (unsigned int, 0), `demo_first_opened_at`,

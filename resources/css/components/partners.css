@@ -12,6 +12,15 @@
         @apply flex flex-wrap items-center justify-between gap-3;
     }
 
+    /* «Klicks aus Mails»: plain pitch links, «?von=<ref>». */
+    .mail-clicks {
+        @apply flex flex-col gap-3 rounded-[1.25rem] border border-rule bg-card p-6;
+    }
+
+    .mail-click-row {
+        @apply flex flex-wrap items-baseline justify-between gap-2 border-t border-rule py-2;
+    }
+
     /* The couple's «Partner»: one card per role, then two ways in. */
     .partner-roles {
         @apply grid gap-4 lg:grid-cols-3;

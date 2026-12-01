@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ImportProspectsRequest;
 use App\Http\Requests\Admin\StorePartnerRequest;
 use App\Http\Requests\Admin\UpdatePartnerRequest;
+use App\Models\LinkVisit;
 use App\Models\Partner;
 use App\Models\User;
 use App\Support\VenueDemoLinks;
@@ -57,6 +58,17 @@ class PartnersController extends Controller
                         'last' => $partner->demo_last_opened_at?->toIso8601String(),
                         'replied' => $partner->demo_replied_at?->toIso8601String(),
                     ] : null,
+                ]),
+            // Plain links from pitch mails, «?von=<ref>», newest open first.
+            'link_visits' => LinkVisit::query()
+                ->orderByRaw('last_opened_at is null')
+                ->orderByDesc('last_opened_at')
+                ->orderBy('ref')
+                ->get()
+                ->map(fn (LinkVisit $visit): array => [
+                    'ref' => $visit->ref,
+                    'opens' => $visit->opens,
+                    'last' => $visit->last_opened_at?->toIso8601String(),
                 ]),
         ]);
     }

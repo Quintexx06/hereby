@@ -82,6 +82,13 @@ export type DemoSeen = {
     replied: string | null;
 };
 
+/** Opens of a plain link from a pitch mail, «?von=<ref>» (spec 2026-12-01-demo-opens). */
+export type LinkVisitRow = {
+    ref: string;
+    opens: number;
+    last: string | null;
+};
+
 /** One distinct warning or error in the team's «Protokoll». */
 export type LogEntryRow = {
     id: number;

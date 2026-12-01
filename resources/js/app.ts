@@ -2,6 +2,7 @@ import { createInertiaApp, router } from '@inertiajs/vue3';
 import { defineAsyncComponent } from 'vue';
 import { registerDirectives } from '@/directives';
 import { initializeFlashToast } from '@/lib/flashToast';
+import { trackMailClick } from '@/lib/mailClick';
 
 /*
  * Layouts load on demand: a guest opening a personal link must not download
@@ -74,3 +75,6 @@ router.on('finish', (event) => {
 
 // This will listen for flash toast data from the server...
 initializeFlashToast();
+
+// A plain link from a pitch mail, «?von=<ref>»: the team sees it was opened.
+trackMailClick();

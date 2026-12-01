@@ -1,8 +1,6 @@
 import { onBeforeUnmount, onMounted } from 'vue';
 import { ping } from '@/lib/http';
-
-/* On screen this long before it counts: scanners that run pages rarely wait. */
-const DWELL_MS = 2000;
+import { afterSeen } from '@/lib/seen';
 
 /**
  * Tells the team that a venue's demo was really looked at (spec
@@ -11,37 +9,15 @@ const DWELL_MS = 2000;
  * so they never get here. No beacon URL (the team's own look), no request.
  */
 export function useDemoSeen(url: () => string | null | undefined): void {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let sent = false;
-
-    function countWhileVisible(): void {
-        clearTimeout(timer);
-
-        if (sent || document.visibilityState !== 'visible') {
-            return;
-        }
-
-        timer = setTimeout(() => {
-            const target = url();
-
-            if (target) {
-                sent = true;
-                ping(target);
-            }
-        }, DWELL_MS);
-    }
+    let stop: (() => void) | undefined;
 
     onMounted(() => {
-        if (!url()) {
-            return;
+        const target = url();
+
+        if (target) {
+            stop = afterSeen(() => ping(target));
         }
-
-        document.addEventListener('visibilitychange', countWhileVisible);
-        countWhileVisible();
     });
 
-    onBeforeUnmount(() => {
-        clearTimeout(timer);
-        document.removeEventListener('visibilitychange', countWhileVisible);
-    });
+    onBeforeUnmount(() => stop?.());
 }
