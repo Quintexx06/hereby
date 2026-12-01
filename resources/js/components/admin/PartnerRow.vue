@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Check, Link2, Mail, Pencil } from '@lucide/vue';
 import { computed, ref } from 'vue';
+import PartnerDemoSeen from '@/components/admin/PartnerDemoSeen.vue';
 import { adminPartners as copy } from '@/content/partners';
 import type { AdminPartner } from '@/types';
 
@@ -50,6 +51,10 @@ const pitch = computed(() => {
                     · <span class="text-brand">{{ copy.showcase }}</span>
                 </template>
             </p>
+            <PartnerDemoSeen
+                v-if="partner.demo_seen"
+                :seen="partner.demo_seen"
+            />
         </div>
         <div class="flex flex-wrap gap-2">
             <template v-if="partner.demo_url">

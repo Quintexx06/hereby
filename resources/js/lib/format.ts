@@ -29,6 +29,17 @@ export function formatTime(iso: string, localeTag: string): string {
     }).format(new Date(iso));
 }
 
+/** Day and time for the team's lists, e.g. "2. Dez., 14:05". */
+export function formatMoment(iso: string, localeTag: string): string {
+    return new Intl.DateTimeFormat(localeTag, {
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: VENUE_TIME_ZONE,
+    }).format(new Date(iso));
+}
+
 /** Short day for event lists, e.g. "Fr., 18. Juni". */
 export function formatDay(iso: string, localeTag: string): string {
     return firstOfMonth(

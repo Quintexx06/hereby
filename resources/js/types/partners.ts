@@ -69,6 +69,17 @@ export type AdminPartner = {
     pitch_note: string | null;
     /** Signed, 90 days: the venue's own demo site, for the pitch. */
     demo_url: string | null;
+    /** Venues only: did the prospect look at its demo? */
+    demo_seen: DemoSeen | null;
+};
+
+/** Opens of a venue's demo in a browser, never the team's (spec 2026-12-01-demo-opens). */
+export type DemoSeen = {
+    opens: number;
+    first: string | null;
+    last: string | null;
+    /** When someone first sent a reply in the demo. */
+    replied: string | null;
 };
 
 /** One distinct warning or error in the team's «Protokoll». */

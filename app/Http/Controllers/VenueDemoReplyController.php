@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Partners\BuildVenueDemo;
+use App\Actions\Partners\RecordDemoVisit;
 use App\Enums\ResponseStatus;
 use App\Enums\WeddingTemplate;
 use App\Http\Resources\ReplyFormResource;
@@ -19,7 +20,8 @@ use Inertia\Response;
 
 /**
  * The guest's side of a venue demo: the real 60-second reply form and the
- * calendar file. A reply is shown once on the demo, never stored.
+ * calendar file. A reply is shown once on the demo, never stored; the team
+ * only learns that someone tried it.
  */
 class VenueDemoReplyController extends Controller
 {
@@ -34,7 +36,7 @@ class VenueDemoReplyController extends Controller
         ]);
     }
 
-    public function update(Request $request, Partner $partner): RedirectResponse
+    public function update(Request $request, Partner $partner, RecordDemoVisit $record): RedirectResponse
     {
         $template = $this->open($request, $partner);
         $answers = $request->validate([
@@ -44,6 +46,7 @@ class VenueDemoReplyController extends Controller
             'answers.*.menu' => ['nullable', 'string', 'max:40'],
         ])['answers'];
 
+        $record->replied($request, $partner);
         $links = VenueDemoLinks::for($partner, $template, $request->integer('expires'));
 
         return redirect()->to($links['invitation'])->with('demo_answers', array_values($answers));

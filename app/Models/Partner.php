@@ -34,11 +34,15 @@ use Illuminate\Support\Str;
  * @property string|null $travel
  * @property string|null $stay
  * @property string|null $pitch_note Team-only: a personal sentence for the pitch mail.
+ * @property int $demo_opens Team-only: browser sessions that looked at the demo (spec 2026-12-01-demo-opens).
+ * @property Carbon|null $demo_first_opened_at
+ * @property Carbon|null $demo_last_opened_at
+ * @property Carbon|null $demo_replied_at Team-only: someone sent a reply in the demo.
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
 #[Fillable(['type', 'name', 'email', 'phone', 'website', 'address', 'postcode', 'town', 'capacity', 'about', 'travel', 'stay', 'pitch_note'])]
-#[Hidden(['pitch_note'])]
+#[Hidden(['pitch_note', 'demo_opens', 'demo_first_opened_at', 'demo_last_opened_at', 'demo_replied_at'])]
 class Partner extends Model
 {
     /** @use HasFactory<PartnerFactory> */
@@ -132,6 +136,10 @@ class Partner extends Model
             'type' => PartnerType::class,
             'is_showcase' => 'boolean',
             'capacity' => 'integer',
+            'demo_opens' => 'integer',
+            'demo_first_opened_at' => 'datetime',
+            'demo_last_opened_at' => 'datetime',
+            'demo_replied_at' => 'datetime',
         ];
     }
 }

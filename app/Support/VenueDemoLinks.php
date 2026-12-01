@@ -8,9 +8,10 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\URL;
 
 /**
- * The signed links inside a venue's demo: the site, the reply form and the
- * calendar. They all end when the link the team sent ends, so opening the
- * demo never stretches its 90 days.
+ * The signed links inside a venue's demo: the site, the reply form, the
+ * calendar and the beacon that tells the team it was opened. They all end
+ * when the link the team sent ends, so opening the demo never stretches its
+ * 90 days.
  */
 class VenueDemoLinks
 {
@@ -22,7 +23,7 @@ class VenueDemoLinks
     }
 
     /**
-     * @return array{invitation: string, reply: string, update: string, calendar: string}
+     * @return array{invitation: string, reply: string, update: string, calendar: string, seen: string}
      */
     public static function for(Partner $venue, WeddingTemplate $template, int $expires): array
     {
@@ -34,6 +35,7 @@ class VenueDemoLinks
             'reply' => $sign('venues.demo.reply', ['vorlage' => $template->value]),
             'update' => $sign('venues.demo.reply.update', ['vorlage' => $template->value]),
             'calendar' => $sign('venues.demo.calendar'),
+            'seen' => $sign('venues.demo.seen'),
         ];
     }
 }

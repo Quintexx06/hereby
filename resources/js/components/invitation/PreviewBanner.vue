@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
+import { useDemoSeen } from '@/composables/useDemoSeen';
 import { previewCopy } from '@/content/content';
 import { languages as languageNames } from '@/content/setup';
 import { dashboard } from '@/routes';
 import type { InvitationDemo, Locale } from '@/types';
 
 /* Couple-only: the preview is in the guests' language, this bar stays German. */
-defineProps<{
+const props = defineProps<{
     languages: string[];
     /**
      * A venue's sales demo (who it is for) or a public sample site (links
@@ -14,6 +15,8 @@ defineProps<{
      */
     demo?: InvitationDemo;
 }>();
+/* A prospect looking at its demo: the team sees it in «Partner». */
+useDemoSeen(() => props.demo?.seen);
 const page = usePage();
 const current = () => page.props.locale;
 /* page.url, not window: this also renders on the server. */

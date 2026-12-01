@@ -67,6 +67,8 @@ export type InvitationDemo = {
     sample?: boolean;
     /** A sample site's own address per template. */
     links?: Partial<Record<WeddingTemplate, string>>;
+    /** A venue demo's beacon: tells the team it was opened; null for the team. */
+    seen?: string | null;
 };
 
 export type Invitation = {

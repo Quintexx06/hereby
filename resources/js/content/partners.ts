@@ -158,6 +158,15 @@ export const adminPartners = {
     demoCopy: 'Demo-Link kopieren',
     demoCopied: 'Kopiert',
     pitchOpen: 'Mail entwerfen',
+    /* Did the prospect look? Counted in its browser, never the team's (spec 2026-12-01-demo-opens). */
+    demoUnseen: 'Demo noch nicht geöffnet',
+    demoSeen: (opens: number, last: string) =>
+        `Demo ${opens}× geöffnet · zuletzt ${last}`,
+    demoReplied: 'Antwort ausprobiert',
+    demoSummary: (opened: number, venues: number) =>
+        `${opened} von ${venues} Demos geöffnet`,
+    demoOpenedFirst: 'Geöffnete zuerst',
+    demoByName: 'Nach Name',
     pitchNote: 'Persönlicher Satz für die Mail',
     pitchNoteHint:
         'Nur für euch. Steht in «Mail entwerfen» als Satz, warum Hereby zu diesem Haus passt, z. B. «Da Sie im Landgasthof Hasenstrick regelmässig Hochzeiten ausrichten, könnte das eine interessante Ergänzung für Ihre Angebote sein.»',

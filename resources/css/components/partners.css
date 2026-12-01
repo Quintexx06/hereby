@@ -7,6 +7,11 @@
         @apply flex flex-col gap-3 border-t border-rule py-5 sm:flex-row sm:items-center sm:justify-between;
     }
 
+    /* Above the team's list: how many prospects opened their demo. */
+    .partner-demo-summary {
+        @apply flex flex-wrap items-center justify-between gap-3;
+    }
+
     /* The couple's «Partner»: one card per role, then two ways in. */
     .partner-roles {
         @apply grid gap-4 lg:grid-cols-3;

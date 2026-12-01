@@ -50,6 +50,13 @@ class PartnersController extends Controller
                     'demo_url' => $partner->isVenue()
                         ? VenueDemoLinks::fresh($partner)
                         : null,
+                    // Did the prospect look? (spec 2026-12-01-demo-opens)
+                    'demo_seen' => $partner->isVenue() ? [
+                        'opens' => $partner->demo_opens,
+                        'first' => $partner->demo_first_opened_at?->toIso8601String(),
+                        'last' => $partner->demo_last_opened_at?->toIso8601String(),
+                        'replied' => $partner->demo_replied_at?->toIso8601String(),
+                    ] : null,
                 ]),
         ]);
     }
